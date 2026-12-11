@@ -11,7 +11,7 @@
 | Chỉ số | Theo class | So với | Ngưỡng cảnh báo |
 |---|---|---|---|
 | Trung vị đáy box (z − h/2) | Car, Truck, … | đáy tham chiếu trong README | |
-| | | | | |
+| | | | |
 
 ## 3. Ngân sách 40 lần mở box
 

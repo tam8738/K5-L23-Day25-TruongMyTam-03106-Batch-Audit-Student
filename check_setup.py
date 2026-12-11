@@ -89,8 +89,8 @@ def main():
             with urlopen(args.cvat_url.rstrip("/") + "/api/server/about", timeout=5) as response:
                 server = str(json.load(response).get("version", ""))
             server_pair = version_pair(server)
-            if not server_pair or server_pair[0] != 2 or server_pair < (2, 83):
-                raise ValueError(f"CVAT {server or '?'} cần nâng lên 2.83.x hoặc bản 2.x mới hơn")
+            if not server_pair or server_pair[0] != 2 or server_pair < (2, 74):
+                raise ValueError(f"CVAT {server or '?'} cần từ 2.74.x trở lên trong nhánh 2.x")
             if sdk and version_pair(sdk) != server_pair:
                 major, minor = server_pair
                 raise ValueError(f'CVAT {server} và SDK {sdk} lệch nhánh. Chạy python -m pip install "cvat-sdk=={major}.{minor}.*".')

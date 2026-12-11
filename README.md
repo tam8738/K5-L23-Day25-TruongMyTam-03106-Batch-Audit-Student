@@ -90,7 +90,7 @@ Lỗi lẻ xuất hiện ở model nào cũng có. Ghi vào phiếu lỗi, đừ
 <summary>Chi tiết kỹ thuật (mở khi gặp lỗi)</summary>
 
 - Mỗi box có 3 thuộc tính trong CVAT: `pp_id` (số định danh), `pp_score` (độ tin cậy của model) và `warn`. Có lô để trống `pp_score`, đó là bình thường.
-- Bài lab mặc định dùng CVAT và `cvat-sdk` 2.83. Nếu CVAT của bạn là bản 2.x mới hơn, chạy đúng lệnh cài SDK mà `check_setup.py` in ra.
+- Bài lab đã được chạy với CVAT 2.74.1 và `cvat-sdk` 2.74.1; dùng SDK cùng nhánh với CVAT. Nếu CVAT của bạn là bản 2.x khác, chạy đúng lệnh cài SDK mà `check_setup.py` in ra. CVAT từ 2.74.x trở lên trong nhánh 2.x được chấp nhận bởi công cụ kiểm tra.
 - CVAT 2.83 hiện 7 ảnh camera cạnh point cloud để xem đầu xe và vật bị che. Từ 2.84, CVAT chiếu được box lên ảnh nếu task có calibration (không bắt buộc).
 - `Sai mật khẩu, hoặc file tải về bị hỏng`: gõ lại mật khẩu đúng như coach đọc (phân biệt hoa thường). Vẫn lỗi thì tải lại file; file đủ là 163 952 712 byte.
 - `data đã có lo1 …`: gói đã được mở rồi. Muốn mở lại thì xoá hoặc đổi tên `data/lo<n>` trước.

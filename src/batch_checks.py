@@ -124,7 +124,94 @@ def batch_rule_base(lot, ctx):
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Flag class-wide size medians outside Table 4.3; report full class distributions."""
+    evidence, flagged = {}, False
+    for cls in SIZES:
+        boxes = [b for b in lot if b["label"] == cls]
+        if len(boxes) < 5:
+            continue
+        values = {k: statistics.median(b[k] for b in boxes) for k in "lwh"}
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", SIZES[cls])) for b in boxes)
+        evidence[f"median_size_{cls.lower()}"] = {k: round(v, 3) for k, v in values.items()}
+        evidence[f"within_table_{cls.lower()}"] = round(inside / len(boxes), 3)
+        evidence[f"n_size_{cls.lower()}"] = len(boxes)
+        if any(not low <= values[k] <= high for k, (low, high) in zip("lwh", SIZES[cls])):
+            flagged = True
+    return {"flag": flagged, "type": "L-SIZE" if flagged else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """Compare box centres with in-box LiDAR centroids, by class. Sparse boxes are omitted."""
+    evidence, flagged = {}, False
+    for cls in SIZES:
+        offsets = []
+        for box in lot:
+            if box["label"] != cls:
+                continue
+            pts = ctx.points_in(box)
+            if len(pts) >= 5:
+                offsets.append((float(np.mean(pts[:, 0]) - box["x"]),
+                                float(np.mean(pts[:, 1]) - box["y"])))
+        if len(offsets) < 5:
+            continue
+        dx = statistics.median(v[0] for v in offsets)
+        dy = statistics.median(v[1] for v in offsets)
+        magnitude = math.hypot(dx, dy)
+        evidence[f"centroid_offset_{cls.lower()}_m"] = {"dx": round(dx, 3), "dy": round(dy, 3),
+                                                           "magnitude": round(magnitude, 3), "n": len(offsets)}
+        flagged |= magnitude > 0.3
+    return {"flag": flagged, "type": "L-XY" if flagged else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """Cyclist heading opposite the nearest Car is a review cue, not proof of a defect."""
+    evidence, flagged = {}, False
+    cyclists = [b for b in lot if b["label"] == "Cyclist"]
+    comparisons, reversed_count = 0, 0
+    for cyclist in cyclists:
+        cars = [b for b in ctx.neighbors(cyclist, 8.0) if b["label"] == "Car"]
+        if not cars:
+            continue
+        car = min(cars, key=lambda b: math.hypot(b["x"] - cyclist["x"], b["y"] - cyclist["y"]))
+        delta = abs((cyclist["yaw"] - car["yaw"] + math.pi) % math.tau - math.pi)
+        comparisons += 1
+        reversed_count += delta > math.radians(135)
+    if comparisons:
+        share = reversed_count / comparisons
+        evidence.update(cyclist_car_pairs=comparisons, reverse_pairs=reversed_count,
+                        reverse_share=round(share, 3), threshold=0.5)
+        flagged = comparisons >= 5 and share >= 0.5
+    return {"flag": flagged, "type": "L-YAW" if flagged else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_box_warnings(lot, ctx):
+    """Summarise per-box rule rates. They are leads for review, not a lot diagnosis alone."""
+    by_class = {}
+    for cls in SIZES:
+        boxes = [b for b in lot if b["label"] == cls]
+        if len(boxes) < 5:
+            continue
+        counts = {code: 0 for code in ("E2", "E3", "E6")}
+        for box in boxes:
+            for code in rule_base(box, ctx) + rule_size(box, ctx) + rule_points(box, ctx):
+                counts[code] += 1
+        by_class[cls.lower()] = {"n": len(boxes), "rates": {code: round(n / len(boxes), 3)
+                                                                  for code, n in counts.items()}}
+    return {"flag": False, "type": "L-NONE", "evidence": {"box_warning_rates": by_class}}
+
+
+def batch_rule_metadata(lot, ctx):
+    """Catch lot-wide loss of pp_id metadata needed to trace boxes through CVAT and QC."""
+    ids = [str(b.get("pp_id") or "").strip() for b in lot]
+    present = [value for value in ids if value]
+    missing = len(ids) - len(present)
+    duplicate = len(present) - len(set(present))
+    ratio = missing / len(ids) if ids else 0.0
+    flag = bool(ids) and (ratio >= 0.8 or duplicate / len(ids) >= 0.2)
+    evidence = {"boxes": len(ids), "missing_pp_id": missing,
+                "missing_pp_id_share": round(ratio, 3), "duplicate_pp_id": duplicate}
+    return {"flag": flag, "type": "L-OTHER" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
@@ -145,7 +232,7 @@ def read_lot(path):
             if math.hypot(box["x"], box["y"]) > MAX_RANGE:
                 continue
             boxes.append(dict(box, frame=frame, label=raw["label"], score=raw.get("score"),
-                              box_id=f"p{n}"))
+                              box_id=f"p{n}", pp_id=raw.get("pp_id", "")))
     return boxes
 
 
@@ -189,10 +276,11 @@ def run(lots):
             result = rule(boxes, ctx)
             if result.get("type") not in LOT_TYPES or not isinstance(result.get("evidence", {}), dict):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
-            if result.get("flag"):
-                entries.append({"lot": name, "flag": True, "type": result["type"],
-                                "evidence": result.get("evidence", {}), "rule": rule_name})
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
+            entries.append({"lot": name, "flag": bool(result.get("flag")), "type": result["type"],
+                            "evidence": result.get("evidence", {}), "rule": rule_name})
+        if not any(entry["flag"] for entry in entries):
+            entries.append({"lot": name, "flag": False, "type": "L-NONE", "evidence": {}, "rule": "summary"})
+        report.extend(entries)
         table.extend(class_table(name, boxes))
     return report, flags, table
 
