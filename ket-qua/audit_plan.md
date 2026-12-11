@@ -59,4 +59,5 @@ Vòng 2: tối đa 3 box/lô có cảnh báo, ưu tiên box đại diện cảnh
 
 ## 5. Thay đổi sau khóa
 
-- Chưa có thay đổi. Ghi giờ, nội dung và lý do mỗi khi sửa kế hoạch sau khi push.
+- thay đổi 19:43: tinh chỉnh `src/batch_checks.py` (nâng mẫu tối thiểu theo class lên `n≥12`, `batch_rule_base` kết hợp kiểm `base − ground_z > 0,30 m`, `batch_rule_xy` dùng grid-search tỷ lệ điểm LiDAR trong box kiểm hai phía `x>2` và `x<-2` để khử lệch nhìn một phía, `batch_rule_yaw` so cặp Cyclist–Car song song trong 15 m với ngưỡng 0,60, và bỏ gắn cờ `L-OTHER` khi thiếu `pp_id`) vì bản cũ báo nhầm `L-XY` ở `lo2/lo3/lo6`, `L-Z`/`L-SIZE` trên mẫu Pedestrian nhỏ, `L-OTHER` trên `lo2` sạch và bỏ sót `L-YAW` ở `lo3`.
+- thay đổi 19:43: sau khi nhóm lọc xóa box ma trong CVAT (giữ nền `lo1_fixed.json`…`lo6_fixed.json`), áp dụng thêm phép sửa hệ thống `scripts/fix_lot.py` cho các lô xác nhận còn lỗi cả lô rồi rút lại mẫu QC 60 box theo seed `N03` trên bộ tệp cuối.

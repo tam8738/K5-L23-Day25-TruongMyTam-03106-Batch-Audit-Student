@@ -4,45 +4,57 @@
     "lo1": {
       "flag": true,
       "type": "L-XY",
-      "scope": "Car",
-      "fix": {},
-      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/8); batch check sau snapshot còn centroid offset Car 0.607 m (n=61). Đây là tín hiệu, chưa xác nhận lỗi từng box.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": null,
+      "scope": "toàn lô (Car, Cyclist)",
+      "fix": {
+        "dx": -0.35,
+        "dy": 0.35
+      },
+      "evidence": "batch_rule_xy: fix_dx=-0.35 m, fix_dy=+0.35 m (in-box point share 0.330->0.496 raw, 0.387->0.647 snapshot, cải thiện cả x>2 và x<-2); soi 3 box Vòng 2 (s01f29:p2, s01f59:p26, s03f21:p7) đều lệch +x -y trên BEV và cam01/cam06; Vòng 3 xác minh s05f39:p4 và s04f15:p15 khớp khít; QC 8 box đạt gợi ý Release (max lặp E6 2/8).",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 5,
       "final_file": "lo1_fixed.json"
     },
     "lo2": {
-      "flag": true,
-      "type": "L-OTHER",
-      "scope": "pp_id metadata",
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
       "fix": {},
-      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/8); 48/48 box trong snapshot dùng ID tổng hợp CVAT thay vì pp_id truy được trên giao diện.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": null,
+      "evidence": "Không có lỗi hình học cả lô: XY_fit=(0.00,-0.05), base-ground_z=+0.08 m, Car median 4.31x1.84x1.53 m, thiếu pp_id/score do nguồn pre-label khác (có Truck/Bus). Soi 5 box T4 (V2+V3) chỉ gặp 1 lỗi lẻ E1 (s01f44:p29); QC 8 box có 7 OK, 1 E1 lẻ (1/8) -> Release.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 5,
       "final_file": "lo2_fixed.json"
     },
     "lo3": {
       "flag": true,
-      "type": "L-XY",
-      "scope": "Car",
-      "fix": {},
-      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/9); batch check sau snapshot còn centroid offset Car 0.444 m (n=47). Đây là tín hiệu, chưa xác nhận lỗi từng box.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": null,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "class": "Cyclist",
+        "dyaw": 3.1416
+      },
+      "evidence": "batch_rule_yaw trên lô gốc: 9/13 (69.2%) cặp Cyclist-Car song song ngược >135 deg; soi 3/3 Cyclist Vòng 2 trên cam06/cam08 (s04f59:pp49, pp817; s03f45:pp277) đều ngược đầu 180 deg. Sau --class Cyclist --dyaw 3.1416, Vòng 3 xác minh s04f59:p4, p7 đúng chiều lái và s01f33:p1 Car sạch; QC 9 box có 8 OK, 1 E2 lẻ (1/9) -> Release.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
       "final_file": "lo3_fixed.json"
     },
     "lo4": {
       "flag": true,
       "type": "L-SIZE",
       "scope": "Car",
-      "fix": {},
-      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/14); median Car 3.662 x 1.535 x 1.283 m (n=64), cả ba median ngoài Bảng 4.3.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": null,
+      "fix": {
+        "class": "Car",
+        "scale_l": 1.18,
+        "scale_w": 1.18,
+        "scale_h": 1.18,
+        "keep_base": true
+      },
+      "evidence": "batch_rule_size: median Car gốc 3.54x1.49x1.27 m (snapshot 3.66x1.53x1.28 m), 0% trong Bảng 4.3 (~0.85x lô sạch); soi Vòng 2 (s02f27:p9, s03f52:p15) trên cam01 bị co lọt thân/nóc xe. Sau scale 1.18 --keep-base: Car median 4.32x1.81x1.51 m (78% Bảng 4.3), Vòng 3 xác minh s05f09:p2 và s04f27:p1 khớp khít; QC 14 box 0 lỗi E3 (max lặp E6 1/14) -> Release.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
       "final_file": "lo4_fixed.json"
     },
     "lo5": {
@@ -50,21 +62,23 @@
       "type": "L-NONE",
       "scope": "",
       "fix": {},
-      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/11). Không có cờ batch sau snapshot; điều này không xác nhận chất lượng box.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": null,
+      "evidence": "Không có chỉ số batch nào vượt ngưỡng: XY_fit=(0.00,-0.05), 80% điểm nằm sẵn trong box, Car median 4.42x1.81x1.53 m (87% Bảng 4.3), base-ground_z=+0.15 m. Soi 5 box T4 (V2+V3) đều 5/5 OK trên BEV và cam05/cam08/cam09; QC 11 box có 9 OK, 1 E1 và 1 E6 lẻ (max lặp 1/11) -> Release.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 5,
       "final_file": "lo5_fixed.json"
     },
     "lo6": {
       "flag": true,
       "type": "L-Z",
-      "scope": "Car; còn tín hiệu L-XY",
-      "fix": {},
-      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/10); median base Car lệch 0.454 m (n=41), centroid offset Car 1.003 m (n=40). Các tín hiệu chưa được xác nhận bằng người xem.",
-      "verdict": "Hold",
-      "root_cause": "quy trình",
-      "opened": null,
+      "scope": "toàn lô (Car, Cyclist, Pedestrian)",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "batch_rule_base: median đáy Car gốc -1.23 m (snapshot -1.29 m) so REF -1.74 m, base-ground_z=+0.53 m, 35/41 cờ E2; soi 3/3 box Vòng 2 (s01f43:p10, s01f56:p11, s02f34:p29) đều bay cao +0.48..+0.80 m trên side-view và cam01. Sau --dz -0.45: median đáy Car về -1.74 m (base-gz=+0.08 m, cờ E2 giảm 35->5), Vòng 3 xác minh s05f41:p6 và s04f47:p2 chạm mặt đường; QC 10 box max lặp 1/10 -> Release.",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 5,
       "final_file": "lo6_fixed.json"
     }
   }

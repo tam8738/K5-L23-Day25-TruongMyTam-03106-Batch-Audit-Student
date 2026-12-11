@@ -1,61 +1,61 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p1,Car,cc94f58f511f2916637bcb1194e32a36c206892d2b6e6e2b2bc5bea3b9396df6,,,,
-lo1,s03f21,p2,Car,cc94f58f511f2916637bcb1194e32a36c206892d2b6e6e2b2bc5bea3b9396df6,,,,
-lo1,s03f21,p4,Car,cc94f58f511f2916637bcb1194e32a36c206892d2b6e6e2b2bc5bea3b9396df6,,,,
-lo1,s03f49,p5,Car,cc94f58f511f2916637bcb1194e32a36c206892d2b6e6e2b2bc5bea3b9396df6,,,,
-lo1,s03f49,p9,Car,cc94f58f511f2916637bcb1194e32a36c206892d2b6e6e2b2bc5bea3b9396df6,,,,
-lo1,s03f49,p14,Car,cc94f58f511f2916637bcb1194e32a36c206892d2b6e6e2b2bc5bea3b9396df6,,,,
-lo1,s03f49,p16,Car,cc94f58f511f2916637bcb1194e32a36c206892d2b6e6e2b2bc5bea3b9396df6,,,,
-lo1,s04f15,p4,Car,cc94f58f511f2916637bcb1194e32a36c206892d2b6e6e2b2bc5bea3b9396df6,,,,
-lo2,s01f05,p1,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,,,,
-lo2,s01f05,p3,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,,,,
-lo2,s01f44,p12,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,,,,
-lo2,s02f22,p7,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,,,,
-lo2,s03f33,p2,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,,,,
-lo2,s04f12,p8,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,,,,
-lo2,s04f12,p16,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,,,,
-lo2,s05f28,p1,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,,,,
-lo3,s04f59,p6,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo3,s04f59,p8,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo3,s05f12,p3,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo3,s05f12,p8,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo3,s05f12,p9,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo3,s05f12,p10,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo3,s05f12,p15,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo3,s05f24,p6,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo3,s05f24,p8,Car,98778d1c0c0d5b0024815bd578948b4d9981286e4bc7af6d28843d6cb5e9e163,,,,
-lo4,s02f06,p4,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s02f06,p7,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s02f06,p9,Cyclist,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s02f27,p2,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s02f27,p7,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s04f07,p1,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s04f07,p7,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s04f07,p12,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s04f07,p14,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s04f27,p1,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s04f27,p4,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s04f27,p12,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s05f09,p2,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo4,s05f09,p8,Car,fca77727d164688f9a85996fe8c8fab880a48f23431d8181038886091bdac666,,,,
-lo5,s01f18,p1,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s01f40,p1,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s01f40,p2,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s01f40,p4,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s01f40,p5,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s02f33,p1,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s04f13,p8,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s04f58,p1,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s04f58,p3,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s05f19,p2,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo5,s05f19,p7,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,,,,
-lo6,s01f56,p2,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s01f56,p9,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s01f56,p11,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s02f34,p5,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s04f47,p2,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s04f47,p4,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s04f47,p6,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s05f41,p4,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s05f41,p5,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
-lo6,s05f41,p6,Car,e17203339f40a6e75af37c381eb8eeb574bb76828ab88bcc46e707d98d3fc78a,,,,
+lo1,s01f29,p1,Car,9eaea74cfdf87797e6c7cec49201e391583d2cb7ece2c89679ab4bc8de9150ab,P2,OK,,xe trang khop BEV/cam01 sau sua L-XY (dz=+0.04m)
+lo1,s03f21,p2,Car,9eaea74cfdf87797e6c7cec49201e391583d2cb7ece2c89679ab4bc8de9150ab,P2,OK,,MPV den khop BEV/cam06 va dung huong (dz=+0.18m)
+lo1,s03f21,p4,Car,9eaea74cfdf87797e6c7cec49201e391583d2cb7ece2c89679ab4bc8de9150ab,P2,E2,chinh,MPV bac hoi lo lung +0.40m tren side-view cam05
+lo1,s03f49,p5,Car,9eaea74cfdf87797e6c7cec49201e391583d2cb7ece2c89679ab4bc8de9150ab,P2,OK,,xe xa 32m bi che 1 phan sau Mercedes tren cam01 (dz=0.00m)
+lo1,s03f49,p9,Car,9eaea74cfdf87797e6c7cec49201e391583d2cb7ece2c89679ab4bc8de9150ab,P2,E6,nang,box ma Car dat tren hang rao va bui cay tren cam01
+lo1,s03f49,p14,Car,9eaea74cfdf87797e6c7cec49201e391583d2cb7ece2c89679ab4bc8de9150ab,P2,OK,,xe do dam khop BEV/cam01 (dz=-0.08m)
+lo1,s03f49,p16,Car,9eaea74cfdf87797e6c7cec49201e391583d2cb7ece2c89679ab4bc8de9150ab,P2,OK,,xe trang bi che 1 phan tren cam01 (dz=+0.18m)
+lo1,s04f15,p4,Car,9eaea74cfdf87797e6c7cec49201e391583d2cb7ece2c89679ab4bc8de9150ab,P2,E6,nang,box ma Car doc theo hang rao 37.5m tren cam09
+lo2,s01f05,p1,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,P2,OK,,xe nguoc chieu 31.1m khop diem LiDAR va cam05 (dz=+0.02m)
+lo2,s01f05,p3,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,P2,OK,,MPV den tren cam09 dung dau den pha (dz=+0.10m)
+lo2,s01f44,p12,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,P2,E1,nang,xe trang di thang nhung mui ten chi nguoc 180 deg tren cam01
+lo2,s02f22,p7,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,P2,OK,,xe bac nguoc chieu tren cam01 dung huong (dz=+0.23m)
+lo2,s03f33,p2,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,P2,OK,,SUV trang 4.6m khop BEV/cam07 va dung dau xe
+lo2,s04f12,p8,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,P2,OK,,xe bac 36.9m tren cam09 dung dau den pha (dz=+0.10m)
+lo2,s04f12,p16,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,P2,OK,,xe den 17.0m tren cam09 om khit va dung dau xe
+lo2,s05f28,p1,Car,f712bb50142580deb2f27ddc91cf1a0de52d5ad0dfaa36c22db59e7e9f30761a,P2,OK,,xe bac 43.1m tren cam09 khop diem va mat duong (dz=+0.05m)
+lo3,s04f59,p6,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,OK,,SUV bac 7.0m tren cam07 om khit va dung dau xe
+lo3,s04f59,p8,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,OK,,xe do 9.2m tren cam01 khop BEV/side (dz=+0.12m)
+lo3,s05f12,p3,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,OK,,xe xa 47.5m tren cam09 khop diem (dz=-0.03m)
+lo3,s05f12,p8,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,E2,nang,box bay cao +0.93m tren mat duong o 32.1m tren cam01
+lo3,s05f12,p9,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,OK,,xe xam 16.6m tren cam01 om khit (dz=+0.08m)
+lo3,s05f12,p10,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,OK,,xe toi mau 32.2m tren cam01 khop (dz=-0.01m)
+lo3,s05f12,p15,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,OK,,SUV den 10.6m qua nga tu khop BEV/cam01
+lo3,s05f24,p6,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,OK,,xe den 23.2m tren cam09 dung dau den pha (dz=+0.20m)
+lo3,s05f24,p8,Car,314929b0318b2a62f54b2f5b78e41ef4c33b85667c0cd150de252bbaa15ff040,P2,OK,,xe bac 28.1m tren cam09 dung dau den pha (dz=+0.14m)
+lo4,s02f06,p4,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe trang 21.4m khop sau sua scale 1.18x (4.44x1.93x1.50m)
+lo4,s02f06,p7,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,E6,nang,box ma lo lung tren tan cay (3 diem; dz=+1.46m) tren cam06
+lo4,s02f06,p9,Cyclist,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,E1,nang,Cyclist di trai nhung mui ten chi phai nguoc 180 deg tren cam07
+lo4,s02f27,p2,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe den 16.6m tren cam09 khop sau sua 1.18x (4.70x1.78x1.50m)
+lo4,s02f27,p7,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe den 21.8m tren cam01 khop sau sua 1.18x (dz=+0.09m)
+lo4,s04f07,p1,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,E2,nhe,xe den sau hang rao cam05; kich thuoc dat nhung day lech nhe +0.31m
+lo4,s04f07,p7,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe den 24.2m tren cam09 om khit va dung dau xe
+lo4,s04f07,p12,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,E4,nang,cabin xe tai thung xanh bi gan nham Car va xoay 90 deg tren cam06
+lo4,s04f07,p14,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe trang 36.6m tren cam01 khop sau sua 1.18x (dz=+0.16m)
+lo4,s04f27,p1,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe den 9.9m tren cam06 om khit va dung huong (dz=+0.09m)
+lo4,s04f27,p4,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe bac 23.7m tren cam01 khop BEV/side (dz=+0.13m)
+lo4,s04f27,p12,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe trang 36.2m tren cam09 khop sau sua 1.18x (dz=-0.01m)
+lo4,s05f09,p2,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,E2,nhe,MPV trang 7.7m cam08 kich thuoc om khit; day lech nhe +0.32m
+lo4,s05f09,p8,Car,f44f5b772dfcc4dcd64c860dd16fec978a73c40c73e0d65236b2e53863787b5e,P2,OK,,xe den 12.8m tren cam06 om khit 4.75x1.80x1.44m (dz=+0.08m)
+lo5,s01f18,p1,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,xe xanh 11.1m tren cam09 om khit va dung dau den pha
+lo5,s01f40,p1,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,E1,nang,Mercedes trang 3.3m di phai nhung mui ten chi trai nguoc 180 deg tren cam06
+lo5,s01f40,p2,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,xe trang 19.0m tren cam01 om khit (dz=+0.01m)
+lo5,s01f40,p4,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,xe bac 31.6m tren cam09 dung dau den pha (dz=+0.20m)
+lo5,s01f40,p5,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,SUV trang 23.6m tren cam01 khop BEV/side (dz=+0.07m)
+lo5,s02f33,p1,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,xe trang 19.4m tren cam09 dung dau den pha (dz=+0.11m)
+lo5,s04f13,p8,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,SUV den 17.9m tren cam09 dung dau den pha (dz=+0.21m)
+lo5,s04f58,p1,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,SUV trang 7.5m tren cam08 om khit va dung dau xe
+lo5,s04f58,p3,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,xe do 9.5m tren cam01 om khit (dz=+0.18m)
+lo5,s05f19,p2,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,OK,,xe trang 37.5m tren cam09 dung dau xe (dz=+0.07m)
+lo5,s05f19,p7,Car,60cfbf5aedd9fdc3988734422b6554039727cf1484c8d8b23ead6c1f4545cd5f,P2,E6,nang,box ma Car dat trong hang rao bui cay ven duong tren cam05
+lo6,s01f56,p2,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,OK,,xe bac 6.5m tren cam09 khop mat duong sau dz=-0.45m (dz=+0.17m)
+lo6,s01f56,p9,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,E1,nang,xe xam 12.9m di thang nhung mui ten chi nguoc 180 deg tren cam01
+lo6,s01f56,p11,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,E2,chinh,xe bac 4.6m tren cam05 hoi chim xuong mat duong dz=-0.32m sau dz=-0.45m
+lo6,s02f34,p5,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,OK,,xe bac nguoc chieu 26.0m tren cam01 khop (dz=-0.06m)
+lo6,s04f47,p2,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,OK,,xe do 7.5m tren cam01 cham mat duong sau dz=-0.45m (dz=+0.04m)
+lo6,s04f47,p4,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,E7,chinh,box lech tam sang trai len giai phan cach vang tren cam01
+lo6,s04f47,p6,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,OK,,xe toi mau 35.9m tren cam09 khop mat duong (dz=0.00m)
+lo6,s05f41,p4,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,E6,nang,box ma tren mat duong trong 36.8m (10 diem dat) tren cam09
+lo6,s05f41,p5,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,OK,,xe do 35.2m tren cam09 khop va dung huong (dz=+0.05m)
+lo6,s05f41,p6,Car,43ca0a2f0f69a018d0bf9e9cc0c6caf0751c65867760c53903555bb607d6fdf6,P2,OK,,SUV den 13.3m tren cam01 cham mat duong sau dz=-0.45m (dz=+0.14m)

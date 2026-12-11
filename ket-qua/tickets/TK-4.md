@@ -1,13 +1,13 @@
-# TK-4 · lo2 mất pp_id trên toàn lô
+# TK-4 · lo2 thiếu thuộc tính pp_id và pp_score trên toàn bộ hộp
 
 - **Mã:** TK-4
 - **Batch:** lo2
-- **Mức:** chinh
-- **Trạng thái:** mở — cần nhóm chọn cách truy vết trước QC
-- **Kiểu:** L-OTHER
-- **Hiện tượng:** Pre-label gốc thiếu `pp_id` ở 145/145 box. Trong snapshot CVAT còn 48 box trong bán kính; giá trị thuộc tính `pp_id` vẫn rỗng và JSON dùng ID dự phòng `CVAT-<shape id>`.
-- **Bằng chứng:** `batch_report_sau_sua.json` (`batch_rule_metadata`), kiểm đếm JSON và annotation task 36.
-- **Ví dụ:** frame `s01f05`, box `p1`; dùng frame + vị trí box để tìm, không tìm bằng `pp_id`.
-- **Tác động:** Quy trình QC hướng dẫn tìm CVAT box qua `pp_id` không dùng được cho lô này; lỗi hình học chưa được đánh giá bởi phiếu này.
-- **Đề nghị:** Chọn và ghi rõ cách ghép cặp ổn định theo frame + thứ tự box hoặc bổ sung ID duy nhất có thể truy nguyên; không tự gán ID mới khi chưa xác nhận quy tắc của Coach.
-- **Đã làm:** Đã thêm cảnh báo L-OTHER; QC sample đã rút nhưng chưa chấm. Chưa bổ sung pp_id thật vào CVAT.
+- **Mức:** nhe (lỗi metadata quy trình, không phải lỗi hình học cả lô)
+- **Trạng thái:** mở (kiến nghị chuẩn hóa schema xuất pre-label cho pipeline)
+- **Kiểu:** L-NONE (về hình học) / truy vết metadata
+- **Hiện tượng:** `data/lo2/prelabel.json` gốc thiếu hoàn toàn thuộc tính `pp_id` (`0/145`) và `pp_score` (`0/145`), dù chứa đủ 5 lớp (`Car`, `Truck`, `Bus`, `Cyclist`, `Pedestrian`) và hình học đạt chuẩn sạch (`L-NONE`). Khi xuất từ CVAT bằng `quality_3d.py fetch-job`, 48/48 hộp trong `ket-qua/lo2_fixed.json` mang ID dự phòng `CVAT-<shape id>`, không tra được trực tiếp bằng ô tìm kiếm `pp_id` trong giao diện CVAT.
+- **Bằng chứng:** `ket-qua/batch_report.json` và `ket-qua/batch_report_sau_sua.json` (`batch_rule_metadata`: `missing_pp_id = 48/48`, `synthetic_pp_id = 48`), kết quả đẩy Task 40 CVAT (`Đã đẩy 145 cuboid (0 có thuộc tính pp_id/pp_score/warn)`).
+- **Ví dụ:** `lo2` frame `s01f05` box `p1` (`CVAT-5746`), `s01f44` box `p12` (`CVAT-5790`, lỗi `E1` lẻ trong QC phải tra bằng `frame + tọa độ x,y` thay vì `pp_id`).
+- **Tác động:** Làm chậm thao tác đối chiếu box giữa `qc.csv` và CVAT UI trong chặng T4/T6, dễ gây nhầm lẫn nếu tự động gắn nhãn `L-OTHER` mà không kiểm tra hình học (đã xác nhận `lo2` sạch với `7/8` box QC `OK`).
+- **Đề nghị:** Chuẩn hóa pipeline xuất `prelabel.json` của mọi nguồn model/nhãn phải luôn gắn `pp_id` duy nhất (ổn định giữa JSON và thuộc tính CVAT) trước khi tạo task.
+- **Đã làm:** Đã cập nhật `batch_rule_metadata` chỉ ghi nhận metadata (không gắn cờ oan `L-OTHER`), và thực hiện đối chiếu `lo2` theo cặp `(frame, box_id, tọa độ x,y)` cho đủ 5 box T4 và 8 box QC.

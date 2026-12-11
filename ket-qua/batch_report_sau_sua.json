@@ -5,81 +5,48 @@
     "type": "L-NONE",
     "evidence": {
       "median_base_car": -1.638,
-      "n_car": 68
-    },
-    "rule": "batch_rule_base"
-  },
-  {
-    "lot": "lo1",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "n_car": 68,
+      "median_base_minus_ground_car": 0.133,
+      "n_ground_car": 60,
       "median_size_car": {
         "l": 4.167,
         "w": 1.761,
         "h": 1.493
       },
       "within_table_car": 0.647,
-      "n_size_car": 68
-    },
-    "rule": "batch_rule_size"
-  },
-  {
-    "lot": "lo1",
-    "flag": true,
-    "type": "L-XY",
-    "evidence": {
-      "centroid_offset_car_m": {
-        "dx": -0.6,
-        "dy": 0.09,
-        "magnitude": 0.607,
-        "n": 61
-      }
-    },
-    "rule": "batch_rule_xy"
-  },
-  {
-    "lot": "lo1",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
-      "cyclist_car_pairs": 1,
+      "n_size_car": 68,
+      "xy_grid_car": {
+        "fix_dx": 0.0,
+        "fix_dy": 0.0,
+        "magnitude": 0.0,
+        "mean_in_before": 0.636,
+        "mean_in_after": 0.636,
+        "gain": 0.0,
+        "both_sides_improve": false,
+        "n": 63
+      },
+      "cyclist_car_parallel_pairs": 1,
+      "same_pairs": 0,
       "reverse_pairs": 1,
       "reverse_share": 1.0,
-      "threshold": 0.5
-    },
-    "rule": "batch_rule_yaw"
-  },
-  {
-    "lot": "lo1",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "threshold": 0.6,
       "box_warning_rates": {
         "car": {
           "n": 68,
           "rates": {
-            "E2": 0.235,
+            "E2": 0.25,
             "E3": 0.015,
-            "E6": 0.103
+            "E6": 0.044
           }
         }
-      }
-    },
-    "rule": "batch_rule_box_warnings"
-  },
-  {
-    "lot": "lo1",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      },
       "boxes": 69,
       "missing_pp_id": 0,
       "synthetic_pp_id": 0,
       "missing_pp_id_share": 0.0,
       "duplicate_pp_id": 0
     },
-    "rule": "batch_rule_metadata"
+    "rule": "summary"
   },
   {
     "lot": "lo2",
@@ -87,51 +54,31 @@
     "type": "L-NONE",
     "evidence": {
       "median_base_car": -1.749,
-      "n_car": 41
-    },
-    "rule": "batch_rule_base"
-  },
-  {
-    "lot": "lo2",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "n_car": 41,
+      "median_base_minus_ground_car": 0.081,
+      "n_ground_car": 39,
       "median_size_car": {
         "l": 4.306,
         "w": 1.84,
         "h": 1.528
       },
       "within_table_car": 0.415,
-      "n_size_car": 41
-    },
-    "rule": "batch_rule_size"
-  },
-  {
-    "lot": "lo2",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
-      "centroid_offset_car_m": {
-        "dx": -0.168,
-        "dy": -0.095,
-        "magnitude": 0.193,
+      "n_size_car": 41,
+      "xy_grid_car": {
+        "fix_dx": 0.0,
+        "fix_dy": -0.05,
+        "magnitude": 0.05,
+        "mean_in_before": 0.714,
+        "mean_in_after": 0.718,
+        "gain": 0.004,
+        "both_sides_improve": false,
         "n": 41
-      }
-    },
-    "rule": "batch_rule_xy"
-  },
-  {
-    "lot": "lo2",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
-    "rule": "batch_rule_yaw"
-  },
-  {
-    "lot": "lo2",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      },
+      "cyclist_car_parallel_pairs": 1,
+      "same_pairs": 1,
+      "reverse_pairs": 0,
+      "reverse_share": 0.0,
+      "threshold": 0.6,
       "box_warning_rates": {
         "car": {
           "n": 41,
@@ -141,22 +88,14 @@
             "E6": 0.0
           }
         }
-      }
-    },
-    "rule": "batch_rule_box_warnings"
-  },
-  {
-    "lot": "lo2",
-    "flag": true,
-    "type": "L-OTHER",
-    "evidence": {
+      },
       "boxes": 48,
       "missing_pp_id": 48,
       "synthetic_pp_id": 48,
       "missing_pp_id_share": 1.0,
       "duplicate_pp_id": 0
     },
-    "rule": "batch_rule_metadata"
+    "rule": "summary"
   },
   {
     "lot": "lo3",
@@ -164,51 +103,26 @@
     "type": "L-NONE",
     "evidence": {
       "median_base_car": -1.706,
-      "n_car": 47
-    },
-    "rule": "batch_rule_base"
-  },
-  {
-    "lot": "lo3",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "n_car": 47,
+      "median_base_minus_ground_car": 0.114,
+      "n_ground_car": 46,
       "median_size_car": {
         "l": 4.229,
         "w": 1.761,
         "h": 1.498
       },
       "within_table_car": 0.702,
-      "n_size_car": 47
-    },
-    "rule": "batch_rule_size"
-  },
-  {
-    "lot": "lo3",
-    "flag": true,
-    "type": "L-XY",
-    "evidence": {
-      "centroid_offset_car_m": {
-        "dx": 0.444,
-        "dy": -0.019,
-        "magnitude": 0.444,
-        "n": 47
-      }
-    },
-    "rule": "batch_rule_xy"
-  },
-  {
-    "lot": "lo3",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
-    "rule": "batch_rule_yaw"
-  },
-  {
-    "lot": "lo3",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "n_size_car": 47,
+      "xy_grid_car": {
+        "fix_dx": 0.0,
+        "fix_dy": 0.0,
+        "magnitude": 0.0,
+        "mean_in_before": 0.632,
+        "mean_in_after": 0.632,
+        "gain": 0.0,
+        "both_sides_improve": false,
+        "n": 46
+      },
       "box_warning_rates": {
         "car": {
           "n": 47,
@@ -218,22 +132,14 @@
             "E6": 0.0
           }
         }
-      }
-    },
-    "rule": "batch_rule_box_warnings"
-  },
-  {
-    "lot": "lo3",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      },
       "boxes": 49,
       "missing_pp_id": 0,
       "synthetic_pp_id": 0,
       "missing_pp_id_share": 0.0,
       "duplicate_pp_id": 0
     },
-    "rule": "batch_rule_metadata"
+    "rule": "summary"
   },
   {
     "lot": "lo4",
@@ -241,76 +147,48 @@
     "type": "L-NONE",
     "evidence": {
       "median_base_car": -1.707,
-      "n_car": 64
-    },
-    "rule": "batch_rule_base"
-  },
-  {
-    "lot": "lo4",
-    "flag": true,
-    "type": "L-SIZE",
-    "evidence": {
+      "n_car": 64,
+      "median_base_minus_ground_car": 0.12,
+      "n_ground_car": 61,
       "median_size_car": {
-        "l": 3.662,
-        "w": 1.535,
-        "h": 1.283
+        "l": 4.321,
+        "w": 1.811,
+        "h": 1.514
       },
-      "within_table_car": 0.0,
-      "n_size_car": 64
-    },
-    "rule": "batch_rule_size"
-  },
-  {
-    "lot": "lo4",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
-      "centroid_offset_car_m": {
-        "dx": -0.079,
-        "dy": -0.092,
-        "magnitude": 0.122,
-        "n": 62
-      }
-    },
-    "rule": "batch_rule_xy"
-  },
-  {
-    "lot": "lo4",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
-    "rule": "batch_rule_yaw"
-  },
-  {
-    "lot": "lo4",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "within_table_car": 0.781,
+      "n_size_car": 64,
+      "xy_grid_car": {
+        "fix_dx": -0.05,
+        "fix_dy": 0.0,
+        "magnitude": 0.05,
+        "mean_in_before": 0.73,
+        "mean_in_after": 0.733,
+        "gain": 0.003,
+        "both_sides_improve": false,
+        "n": 63
+      },
+      "cyclist_car_parallel_pairs": 2,
+      "same_pairs": 0,
+      "reverse_pairs": 2,
+      "reverse_share": 1.0,
+      "threshold": 0.6,
       "box_warning_rates": {
         "car": {
           "n": 64,
           "rates": {
-            "E2": 0.141,
-            "E3": 0.219,
-            "E6": 0.031
+            "E2": 0.188,
+            "E3": 0.016,
+            "E6": 0.016
           }
         }
-      }
-    },
-    "rule": "batch_rule_box_warnings"
-  },
-  {
-    "lot": "lo4",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      },
       "boxes": 66,
       "missing_pp_id": 0,
       "synthetic_pp_id": 0,
       "missing_pp_id_share": 0.0,
       "duplicate_pp_id": 0
     },
-    "rule": "batch_rule_metadata"
+    "rule": "summary"
   },
   {
     "lot": "lo5",
@@ -318,51 +196,26 @@
     "type": "L-NONE",
     "evidence": {
       "median_base_car": -1.615,
-      "n_car": 38
-    },
-    "rule": "batch_rule_base"
-  },
-  {
-    "lot": "lo5",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "n_car": 38,
+      "median_base_minus_ground_car": 0.156,
+      "n_ground_car": 37,
       "median_size_car": {
         "l": 4.417,
         "w": 1.811,
         "h": 1.525
       },
       "within_table_car": 0.868,
-      "n_size_car": 38
-    },
-    "rule": "batch_rule_size"
-  },
-  {
-    "lot": "lo5",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
-      "centroid_offset_car_m": {
-        "dx": 0.117,
-        "dy": 0.047,
-        "magnitude": 0.126,
-        "n": 38
-      }
-    },
-    "rule": "batch_rule_xy"
-  },
-  {
-    "lot": "lo5",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
-    "rule": "batch_rule_yaw"
-  },
-  {
-    "lot": "lo5",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "n_size_car": 38,
+      "xy_grid_car": {
+        "fix_dx": 0.0,
+        "fix_dy": -0.05,
+        "magnitude": 0.05,
+        "mean_in_before": 0.813,
+        "mean_in_after": 0.815,
+        "gain": 0.002,
+        "both_sides_improve": false,
+        "n": 37
+      },
       "box_warning_rates": {
         "car": {
           "n": 38,
@@ -372,106 +225,57 @@
             "E6": 0.0
           }
         }
-      }
-    },
-    "rule": "batch_rule_box_warnings"
-  },
-  {
-    "lot": "lo5",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      },
       "boxes": 38,
       "missing_pp_id": 0,
       "synthetic_pp_id": 0,
       "missing_pp_id_share": 0.0,
       "duplicate_pp_id": 1
     },
-    "rule": "batch_rule_metadata"
-  },
-  {
-    "lot": "lo5",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
     "rule": "summary"
   },
   {
     "lot": "lo6",
-    "flag": true,
-    "type": "L-Z",
-    "evidence": {
-      "median_base_car": -1.286,
-      "n_car": 41,
-      "ref_car": -1.74
-    },
-    "rule": "batch_rule_base"
-  },
-  {
-    "lot": "lo6",
     "flag": false,
     "type": "L-NONE",
     "evidence": {
+      "median_base_car": -1.736,
+      "n_car": 41,
+      "median_base_minus_ground_car": 0.08,
+      "n_ground_car": 39,
       "median_size_car": {
         "l": 4.182,
         "w": 1.78,
         "h": 1.473
       },
       "within_table_car": 0.61,
-      "n_size_car": 41
-    },
-    "rule": "batch_rule_size"
-  },
-  {
-    "lot": "lo6",
-    "flag": true,
-    "type": "L-XY",
-    "evidence": {
-      "centroid_offset_car_m": {
-        "dx": -0.999,
-        "dy": -0.093,
-        "magnitude": 1.003,
-        "n": 40
-      }
-    },
-    "rule": "batch_rule_xy"
-  },
-  {
-    "lot": "lo6",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
-    "rule": "batch_rule_yaw"
-  },
-  {
-    "lot": "lo6",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      "n_size_car": 41,
+      "xy_grid_car": {
+        "fix_dx": -0.1,
+        "fix_dy": 0.0,
+        "magnitude": 0.1,
+        "mean_in_before": 0.598,
+        "mean_in_after": 0.615,
+        "gain": 0.017,
+        "both_sides_improve": false,
+        "n": 41
+      },
       "box_warning_rates": {
         "car": {
           "n": 41,
           "rates": {
-            "E2": 0.854,
+            "E2": 0.122,
             "E3": 0.0,
-            "E6": 0.024
+            "E6": 0.0
           }
         }
-      }
-    },
-    "rule": "batch_rule_box_warnings"
-  },
-  {
-    "lot": "lo6",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {
+      },
       "boxes": 41,
       "missing_pp_id": 0,
       "synthetic_pp_id": 0,
       "missing_pp_id_share": 0.0,
       "duplicate_pp_id": 1
     },
-    "rule": "batch_rule_metadata"
+    "rule": "summary"
   }
 ]

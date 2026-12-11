@@ -1,1 +1,32 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p2,Car,2,P2,Y,E7,chinh,lot,Y,pp_id=122; box lech +x -y khoi than xe trang tren BEV va cam01 (xac nhan L-XY)
+lo1,s01f59,p26,Car,2,P2,Y,E7,chinh,lot,Y,pp_id=632; box lech +x -y khoi xe Mercedes trang tren BEV va cam01 (xac nhan L-XY)
+lo1,s03f21,p7,Car,2,P2,Y,E7,chinh,lot,Y,pp_id=91; box lech +x -y khoi xe MPV den tren BEV va cam06 (xac nhan L-XY)
+lo2,s01f05,p15,Car,2,P2,Y,OK,,box,N,khong pp_id; kich thuoc va day khop mat duong (-0.09m) tren BEV/cam05
+lo2,s01f44,p29,Car,2,P2,Y,E1,nang,box,N,khong pp_id; loi le nguoc dau 180 deg tren cam01 (khong phai loi ca lo)
+lo2,s02f22,p2,Car,2,P2,Y,OK,,box,N,khong pp_id; box om khit xe bac va dung huong dau xe tren cam06
+lo3,s04f59,p9,Cyclist,2,P2,Y,E1,nang,lot,Y,pp_id=49; cam06 cho thay nguoi dap xe di trai nhung mui ten chi phai nguoc 180 deg (L-YAW)
+lo3,s04f59,p14,Cyclist,2,P2,Y,E1,nang,lot,Y,pp_id=817; cam06 cho thay nguoi dap xe di trai nhung mui ten chi phai nguoc 180 deg (L-YAW)
+lo3,s03f45,p2,Cyclist,2,P2,Y,E1,nang,lot,Y,pp_id=277; cam08 cho thay xe may trang di trai nhung mui ten chi phai nguoc 180 deg (L-YAW)
+lo4,s02f06,p26,Car,2,P2,Y,E6,nang,box,N,pp_id=255; box ma tren cot den giao thong tren cam05 (loi le)
+lo4,s02f27,p9,Car,2,P2,Y,E3,chinh,lot,Y,pp_id=324; box 3.54x1.49x1.26m bi co nho cat noc xe bac tren BEV va cam01 (xac nhan L-SIZE)
+lo4,s03f52,p15,Car,2,P2,Y,E3,chinh,lot,Y,pp_id=31; box 3.55x1.55x1.28m hep vao trong than va noc xe den tren cam01 (xac nhan L-SIZE)
+lo5,s01f18,p4,Car,2,P2,Y,OK,,box,N,pp_id=578; box 4.42x1.78x1.44m om khit xe xanh va dung dau den pha tren cam09
+lo5,s01f40,p37,Car,2,P2,Y,OK,,box,N,pp_id=413; box 4.46x1.85x1.48m khop diem LiDAR va cam05 (base-gz=+0.09m)
+lo5,s02f33,p5,Car,2,P2,Y,OK,,box,N,pp_id=264; box 4.50x1.89x1.48m om khit xe trang va dung huong tren cam09
+lo6,s01f43,p10,Car,2,P2,Y,E2,chinh,lot,Y,pp_id=185; day box bay cao +0.53m tren ground_z o side-view va cam01 (xac nhan L-Z)
+lo6,s01f56,p11,Car,2,P2,Y,E2,chinh,lot,Y,pp_id=573; day box bay cao +0.48m tren ground_z o side-view va cam01 (xac nhan L-Z)
+lo6,s02f34,p29,Car,2,P2,Y,E2,chinh,lot,Y,pp_id=602; day box bay cao +0.80m tren ground_z o side-view va cam01 (xac nhan L-Z)
+lo1,s05f39,p4,Car,3,P2,Y,OK,,lot,Y,pp_id=650; xac minh sau --dx -0.35 --dy 0.35: om khit Tesla trang tren BEV va cam01
+lo1,s04f15,p15,Car,3,P2,Y,OK,,lot,Y,pp_id=72; xac minh sau --dx -0.35 --dy 0.35: om khit xe xam tren BEV va cam01
+lo2,s05f28,p10,Car,3,P2,Y,OK,,box,N,xac minh doc lap lo2: base-gz=+0.03m; dung huong va om khit xe xam tren cam01
+lo2,s04f12,p7,Car,3,P2,Y,OK,,box,N,xac minh doc lap lo2: base-gz=+0.07m; dung huong va om khit xe trang tren cam07
+lo3,s04f59,p4,Cyclist,3,P2,Y,OK,,lot,Y,pp_id=49; xac minh sau --class Cyclist --dyaw 3.1416: mui ten chi trai dung chieu dap xe tren cam06
+lo3,s04f59,p7,Cyclist,3,P2,Y,OK,,lot,Y,pp_id=817; xac minh sau --class Cyclist --dyaw 3.1416: mui ten chi trai dung chieu dap xe tren cam06
+lo3,s01f33,p1,Car,3,P2,Y,OK,,box,N,pp_id=110; xac minh doc lap Car lo3 khong bi anh huong: khop dau xe xanh tren cam09
+lo4,s05f09,p2,Car,3,P2,Y,OK,,lot,Y,pp_id=419; xac minh sau --scale-l/w/h 1.18 --keep-base: 4.72x1.79x1.46m om khit MPV trang tren cam08
+lo4,s04f27,p1,Car,3,P2,Y,OK,,lot,Y,pp_id=691; xac minh sau --scale-l/w/h 1.18 --keep-base: 4.48x1.64x1.43m khop xe den tren cam06
+lo5,s05f19,p3,Car,3,P2,Y,OK,,box,N,pp_id=824; xac minh doc lap lo5: SUV nau khop BEV va cam09
+lo5,s04f58,p1,Car,3,P2,Y,OK,,box,N,pp_id=906; xac minh doc lap lo5: SUV trang khop BEV va cam08
+lo6,s05f41,p6,Car,3,P2,Y,OK,,lot,Y,pp_id=361; xac minh sau --dz -0.45: base-gz=+0.14m cham mat duong khop SUV den tren cam01
+lo6,s04f47,p2,Car,3,P2,Y,OK,,lot,Y,pp_id=527; xac minh sau --dz -0.45: base-gz=+0.04m cham mat duong khop xe do tren cam01

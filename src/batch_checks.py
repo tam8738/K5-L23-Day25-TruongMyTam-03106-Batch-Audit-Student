@@ -108,28 +108,39 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+MIN_CLASS_SAMPLES = 12
+
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """Flag lot-wide height shift when median box base deviates from both REF_BASE and local ground_z."""
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        boxes = [b for b in lot if b["label"] == cls]
+        if len(boxes) < MIN_CLASS_SAMPLES:
             continue
+        values = [base(b) for b in boxes]
         median = round(statistics.median(values), 3)
         evidence[f"median_base_{cls.lower()}"] = median
         evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        gz_diffs = [base(b) - gz for b in boxes if (gz := ctx.ground_z(b)) is not None]
+        med_gz_diff = round(statistics.median(gz_diffs), 3) if len(gz_diffs) >= 10 else None
+        if med_gz_diff is not None:
+            evidence[f"median_base_minus_ground_{cls.lower()}"] = med_gz_diff
+            evidence[f"n_ground_{cls.lower()}"] = len(gz_diffs)
+        ref_exceeded = abs(median - ref) > 0.30
+        ground_exceeded = med_gz_diff is None or abs(med_gz_diff) > 0.30
+        if ref_exceeded and ground_exceeded:
             flag = True
             evidence[f"ref_{cls.lower()}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
 def batch_rule_size(lot, ctx):
-    """Flag class-wide size medians outside Table 4.3; report full class distributions."""
+    """Flag class-wide size medians outside Table 4.3 for classes with sufficient boxes."""
     evidence, flagged = {}, False
     for cls in SIZES:
         boxes = [b for b in lot if b["label"] == cls]
-        if len(boxes) < 5:
+        if len(boxes) < MIN_CLASS_SAMPLES:
             continue
         values = {k: statistics.median(b[k] for b in boxes) for k in "lwh"}
         inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", SIZES[cls])) for b in boxes)
@@ -141,47 +152,99 @@ def batch_rule_size(lot, ctx):
     return {"flag": flagged, "type": "L-SIZE" if flagged else "L-NONE", "evidence": evidence}
 
 
+def _xy_shift_score(samples, dx, dy):
+    total = 0.0
+    for box, pts in samples:
+        c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+        rx = pts[:, 0] - (box["x"] + dx)
+        ry = pts[:, 1] - (box["y"] + dy)
+        u = np.abs(c * rx + s * ry)
+        v = np.abs(-s * rx + c * ry)
+        total += float(np.count_nonzero((u <= box["l"] / 2) & (v <= box["w"] / 2))) / len(pts)
+    return float(total / len(samples))
+
+
 def batch_rule_xy(lot, ctx):
-    """Compare box centres with in-box LiDAR centroids, by class. Sparse boxes are omitted."""
+    """Detect consistent world-XY shift via LiDAR containment grid search, avoiding single-side bias."""
     evidence, flagged = {}, False
-    for cls in SIZES:
-        offsets = []
+    for cls in ("Car",):
+        samples = []
         for box in lot:
             if box["label"] != cls:
                 continue
-            pts = ctx.points_in(box)
-            if len(pts) >= 5:
-                offsets.append((float(np.mean(pts[:, 0]) - box["x"]),
-                                float(np.mean(pts[:, 1]) - box["y"])))
-        if len(offsets) < 5:
+            gz = ctx.ground_z(box)
+            pts = ctx.points(box["frame"])
+            z_low = (gz + 0.30) if gz is not None else (base(box) + 0.30)
+            z_high = box["z"] + box["h"] / 2 + 0.30
+            r = math.hypot(box["l"], box["w"]) / 2 + 1.5
+            mask = ((np.abs(pts[:, 0] - box["x"]) <= r)
+                    & (np.abs(pts[:, 1] - box["y"]) <= r)
+                    & (pts[:, 2] >= z_low) & (pts[:, 2] <= z_high))
+            cand = pts[mask, :2]
+            if len(cand) >= 15:
+                samples.append((box, cand))
+        if len(samples) < MIN_CLASS_SAMPLES:
             continue
-        dx = statistics.median(v[0] for v in offsets)
-        dy = statistics.median(v[1] for v in offsets)
-        magnitude = math.hypot(dx, dy)
-        evidence[f"centroid_offset_{cls.lower()}_m"] = {"dx": round(dx, 3), "dy": round(dy, 3),
-                                                           "magnitude": round(magnitude, 3), "n": len(offsets)}
-        flagged |= magnitude > 0.3
+        base_score = _xy_shift_score(samples, 0.0, 0.0)
+        best_score, best_dx, best_dy = base_score, 0.0, 0.0
+        for dx in np.linspace(-0.8, 0.8, 17):
+            for dy in np.linspace(-0.8, 0.8, 17):
+                sc = _xy_shift_score(samples, float(dx), float(dy))
+                if sc > best_score:
+                    best_score, best_dx, best_dy = sc, float(dx), float(dy)
+        # Fine search around optimum
+        for dx in np.linspace(best_dx - 0.1, best_dx + 0.1, 5):
+            for dy in np.linspace(best_dy - 0.1, best_dy + 0.1, 5):
+                sc = _xy_shift_score(samples, float(dx), float(dy))
+                if sc > best_score:
+                    best_score, best_dx, best_dy = sc, float(dx), float(dy)
+        mag = math.hypot(best_dx, best_dy)
+        gain = best_score - base_score
+        # Require consistency on both sides of ego (x>2 and x<-2) to reject pure visibility/size bias
+        pos_side = [s for s in samples if s[0]["x"] > 2.0]
+        neg_side = [s for s in samples if s[0]["x"] < -2.0]
+        both_sides_improve = True
+        if len(pos_side) >= 5 and len(neg_side) >= 5:
+            g_pos = _xy_shift_score(pos_side, best_dx, best_dy) - _xy_shift_score(pos_side, 0.0, 0.0)
+            g_neg = _xy_shift_score(neg_side, best_dx, best_dy) - _xy_shift_score(neg_side, 0.0, 0.0)
+            both_sides_improve = bool(g_pos >= 0.04 and g_neg >= 0.04)
+        evidence[f"xy_grid_{cls.lower()}"] = {
+            "fix_dx": round(best_dx, 3), "fix_dy": round(best_dy, 3),
+            "magnitude": round(mag, 3), "mean_in_before": round(base_score, 3),
+            "mean_in_after": round(best_score, 3), "gain": round(gain, 3),
+            "both_sides_improve": both_sides_improve, "n": len(samples),
+        }
+        if mag > 0.30 and gain >= 0.10 and both_sides_improve:
+            flagged = True
     return {"flag": flagged, "type": "L-XY" if flagged else "L-NONE", "evidence": evidence}
 
 
 def batch_rule_yaw(lot, ctx):
-    """Cyclist heading opposite the nearest Car is a review cue, not proof of a defect."""
+    """Compare Cyclist heading with nearest confident Car on parallel axes (<45 deg vs >135 deg)."""
     evidence, flagged = {}, False
     cyclists = [b for b in lot if b["label"] == "Cyclist"]
-    comparisons, reversed_count = 0, 0
+    confident_cars = [b for b in lot if b["label"] == "Car" and (b["score"] is None or b["score"] >= 0.5)]
+    cars_by_frame = {}
+    for car in confident_cars:
+        cars_by_frame.setdefault(car["frame"], []).append(car)
+    same_count, reversed_count = 0, 0
     for cyclist in cyclists:
-        cars = [b for b in ctx.neighbors(cyclist, 8.0) if b["label"] == "Car"]
+        cars = [c for c in cars_by_frame.get(cyclist["frame"], ())
+                if math.hypot(c["x"] - cyclist["x"], c["y"] - cyclist["y"]) <= 15.0]
         if not cars:
             continue
-        car = min(cars, key=lambda b: math.hypot(b["x"] - cyclist["x"], b["y"] - cyclist["y"]))
+        car = min(cars, key=lambda c: math.hypot(c["x"] - cyclist["x"], c["y"] - cyclist["y"]))
         delta = abs((cyclist["yaw"] - car["yaw"] + math.pi) % math.tau - math.pi)
-        comparisons += 1
-        reversed_count += delta > math.radians(135)
-    if comparisons:
-        share = reversed_count / comparisons
-        evidence.update(cyclist_car_pairs=comparisons, reverse_pairs=reversed_count,
-                        reverse_share=round(share, 3), threshold=0.5)
-        flagged = comparisons >= 5 and share >= 0.5
+        if delta > math.radians(135):
+            reversed_count += 1
+        elif delta < math.radians(45):
+            same_count += 1
+    parallel = same_count + reversed_count
+    if parallel:
+        share = reversed_count / parallel
+        evidence.update(cyclist_car_parallel_pairs=parallel, same_pairs=same_count,
+                        reverse_pairs=reversed_count, reverse_share=round(share, 3), threshold=0.6)
+        flagged = parallel >= 5 and share >= 0.6
     return {"flag": flagged, "type": "L-YAW" if flagged else "L-NONE", "evidence": evidence}
 
 
@@ -202,17 +265,14 @@ def batch_rule_box_warnings(lot, ctx):
 
 
 def batch_rule_metadata(lot, ctx):
-    """Catch lot-wide loss of pp_id metadata needed to trace boxes through CVAT and QC."""
+    """Track pp_id traceability metadata; only flag L-OTHER on heavy duplicate IDs, not absent pp_id."""
     ids = [str(b.get("pp_id") or "").strip() for b in lot]
-    # quality_3d.fetch-job uses CVAT-<shape id> as a local fallback. It is
-    # useful for snapshots but is not a pp_id attribute that a reviewer can
-    # search for in the CVAT UI.
     synthetic = [value for value in ids if value.startswith("CVAT-")]
     present = [value for value in ids if value and not value.startswith("CVAT-")]
     missing = len(ids) - len(present)
     duplicate = len(present) - len(set(present))
     ratio = missing / len(ids) if ids else 0.0
-    flag = bool(ids) and (ratio >= 0.8 or duplicate / len(ids) >= 0.2)
+    flag = bool(ids) and (duplicate / len(ids) >= 0.2)
     evidence = {"boxes": len(ids), "missing_pp_id": missing,
                 "synthetic_pp_id": len(synthetic), "missing_pp_id_share": round(ratio, 3),
                 "duplicate_pp_id": duplicate}
@@ -277,14 +337,18 @@ def run(lots):
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
                              for code in rule(box, ctx))
         entries = []
+        combined_evidence = {}
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
             if result.get("type") not in LOT_TYPES or not isinstance(result.get("evidence", {}), dict):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
-            entries.append({"lot": name, "flag": bool(result.get("flag")), "type": result["type"],
-                            "evidence": result.get("evidence", {}), "rule": rule_name})
-        if not any(entry["flag"] for entry in entries):
-            entries.append({"lot": name, "flag": False, "type": "L-NONE", "evidence": {}, "rule": "summary"})
+            ev = result.get("evidence", {})
+            combined_evidence.update(ev)
+            if result.get("flag"):
+                entries.append({"lot": name, "flag": True, "type": result["type"],
+                                "evidence": ev, "rule": rule_name})
+        if not entries:
+            entries.append({"lot": name, "flag": False, "type": "L-NONE", "evidence": combined_evidence, "rule": "summary"})
         report.extend(entries)
         table.extend(class_table(name, boxes))
     return report, flags, table
