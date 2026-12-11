@@ -2,40 +2,48 @@
 
 ## 1. Tóm tắt
 
-Đã chạy các phép đo trên sáu lô trong phạm vi 50 m. Dấu hiệu batch mạnh nhất là độ cao ở lo6, với đáy Car cao hơn mốc 0,510 m (n=128) và Cyclist cao hơn 0,670 m (n=59). lo4 có median kích thước Car 3,54 × 1,49 × 1,27 m và 48/135 cảnh báo E3. lo1 cũng có lệch đáy ở Cyclist/Pedestrian; lo2 có centroid Car lệch 0,465 m và thiếu `pp_id` ở 145/145 box. Đây là chẩn đoán bằng số liệu script, chưa được xác nhận bằng CVAT/camera; chưa sửa và chưa ra quyết định cuối.
+CVAT snapshot hiện tại có 311 box trong bán kính 50 m, so với 1.060 pre-label ban đầu. So sánh hình học ghi nhận 751 box bị xóa, 4 sửa và 2 thêm; nhóm báo đã review trong CVAT nhưng nhật ký từng box/lý do xóa chưa có trong repo. Batch check sau snapshot vẫn báo L-SIZE Car ở lo4, L-Z Car ở lo6, L-XY Car ở lo1/lo3, và metadata L-OTHER ở lo2. Chưa kết luận các tín hiệu hình học là lỗi model hay xác nhận mọi box bị xóa là false positive.
 
-## 2. Tín hiệu theo class × khoảng cách × batch
+## 2. Cảnh báo box theo class × khoảng cách × lô sau snapshot
 
-Số dưới đây là box warnings từ `ket-qua/flags.csv`, không phải lỗi đã được người gán xác nhận. Băng khoảng cách tính theo `sqrt(x²+y²)` của box. Bảng ghi các tín hiệu chính, với số cảnh báo và số box class trong cùng băng.
+Số là `cảnh báo / box cùng class trong khoảng cách`, không phải lỗi QC đã xác nhận. Khoảng cách `sqrt(x²+y²)`; ngoài 50 m bị loại.
 
-| Batch | Class | < 15 m | 15–30 m | 30–50 m | Nguồn |
+| Batch | Class / mã | <15 m | 15–30 m | 30–50 m | Nguồn |
 |---|---|---:|---:|---:|---|
-| lo1 | Car · E2 | 9 / 29 | 18 / 55 | 23 / 57 | flags.csv; mẫu số box theo khoảng cách |
-| lo1 | Cyclist · E2 | 7 / 9 | 21 / 35 | 7 / 25 | flags.csv; box counts |
-| lo4 | Car · E3 | 15 / 28 | 18 / 51 | 15 / 56 | flags.csv; batch median size |
-| lo5 | Pedestrian · E3 | 1 / 3 | 1 / 5 | 1 / 2 | flags.csv; median dài 0,982 m |
-| lo6 | Car · E2 | 29 / 32 | 32 / 51 | 30 / 45 | flags.csv; batch median đáy |
-| lo6 | Cyclist · E2 | 9 / 9 | 25 / 31 | 6 / 19 | flags.csv; batch median đáy |
+| lo1 | Car / E2 | 2/15 | 9/33 | 5/20 | `local/flags_after.csv` |
+| lo3 | Car / E2 | 3/18 | 0/16 | 3/13 | `local/flags_after.csv` |
+| lo4 | Car / E3 | 6/18 | 5/26 | 3/20 | `local/flags_after.csv` |
+| lo6 | Car / E2 | 17/19 | 12/13 | 6/9 | `local/flags_after.csv` |
 
-Mẫu số khoảng cách được tính từ file gốc; box ngoài 50 m bị loại khỏi phép đo. Kiểm tra box cụ thể trước khi dùng số này trong quyết định. Các mã E2/E3 là cảnh báo rule, không phải QC độc lập.
+Tín hiệu batch-level từ `ket-qua/batch_report_sau_sua.json`:
 
-Tín hiệu batch-level riêng: lo1 có L-Z với đáy Cyclist −1,183 m (n=69) và Pedestrian −1,140 m (n=9); lo2 có L-XY Car offset (−0,461, −0,060) m (n=61) và L-OTHER do thiếu pp_id 145/145; lo3 có L-Z Pedestrian với n=7; lo4 có L-SIZE Car, median 3,54 × 1,49 × 1,27 m; lo5 có L-SIZE Pedestrian, median dài 0,982 m (n=10); lo6 có L-Z Car/Cyclist/Pedestrian. Các dấu hiệu hình học cần người xem xác nhận. Thiếu pp_id lo2 được xác minh trực tiếp từ JSON và annotations task 36.
+| Batch | Kiểu | Chỉ số sau snapshot | Ghi chú |
+|---|---|---|---|
+| lo1 | L-XY | Car centroid lệch (−0,600; 0,090) m, độ lớn 0,607 m, n=61 | Cần xem điểm LiDAR và box còn lại |
+| lo2 | L-OTHER | 48/48 pp_id là ID dự phòng `CVAT-<shape id>`, không phải thuộc tính pp_id có trong CVAT | Tra box bằng frame + box order; QC chưa thể tìm theo pp_id |
+| lo3 | L-XY | Car centroid lệch (0,444; −0,019) m, độ lớn 0,444 m, n=47 | Cần xem thủ công |
+| lo4 | L-SIZE | median Car 3,662 × 1,535 × 1,283 m, n=64; 0% median trong Bảng 4.3 | Cảnh báo còn sau chỉnh sửa |
+| lo6 | L-Z | median base Car −1,286 m so với mốc −1,74 m, n=41; lệch +0,454 m | Cảnh báo còn sau chỉnh sửa |
+| lo6 | L-XY | Car centroid lệch (−0,999; −0,093) m, độ lớn 1,003 m, n=40 | Có thể do điểm nhìn thấy/box còn lại; cần xác nhận |
 
-## 3. Nguyên nhân gốc
+## 3. Công sửa từ snapshot CVAT
 
-| Batch | Nguyên nhân hiện tại | Bằng chứng / giới hạn |
-|---|---|---|
-| lo1 | Chưa xác định; nghi lệch z | median base lệch ở Cyclist/Pedestrian; cần xem mặt đất và box |
-| lo2 | Chưa xác định; nghi lệch XY | centroid Car lệch −0,461 m; centroid điểm không phải ground truth |
-| lo3 | Chưa xác định | cảnh báo base phụ thuộc mẫu Pedestrian nhỏ; chưa có phát hiện yaw qua heuristic |
-| lo4 | Chưa xác định; nghi sai kích thước Car | median 3 trục dưới khoảng danh định; cần mở box xác nhận |
-| lo5 | Chưa xác định | Pedestrian median dài 0,982 m nhưng chỉ 10 box; có thể là phân bố vật thể |
-| lo6 | Chưa xác định; nghi lệch z | nhiều class lệch base cùng hướng; E2 rates cao; chưa xem CVAT |
+| Lô | Box gốc ≤50 m | Box hiện tại | Xóa | Sửa | Thêm | Công sửa | Vẽ lại số box cuối |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| lo1 | 219 | 69 | 151 | 1 | 1 | 46,8 | 69 |
+| lo2 | 114 | 48 | 66 | 1 | 0 | 20,3 | 48 |
+| lo3 | 183 | 49 | 134 | 0 | 0 | 40,2 | 49 |
+| lo4 | 170 | 66 | 104 | 0 | 0 | 31,2 | 66 |
+| lo5 | 182 | 38 | 144 | 1 | 0 | 43,7 | 38 |
+| lo6 | 192 | 41 | 152 | 1 | 1 | 47,1 | 41 |
+| **Tổng** | **1.060** | **311** | **751** | **4** | **2** | **229,3** | **311** |
 
-## 4. So với Day 24
+Tổng công theo công thức repo là 229,3 so với 311 nếu vẽ lại 311 box cuối. Riêng lo5 và lo6, công sửa lớn hơn vẽ lại. Đây chỉ là so sánh số lượng/geometry; không xác nhận chất lượng annotation.
 
-Chưa có frame/CSV Day 24 của nhóm trong repo, nên chưa thể phân biệt lỗi người gán Day 24 với lỗi pre-label của các lô này.
+## 4. Nguyên nhân gốc
 
-## 5. Chưa xem
+Chưa thể gán `nhãn`, `model`, `cảm biến` hoặc `quy trình` nếu chưa xem bằng chứng cụ thể. Lo2 có lỗi thiếu metadata pp_id xác nhận từ dữ liệu/CVAT; nguyên nhân nguồn chưa rõ. Các cảnh báo L-XY/L-SIZE/L-Z cần đối chiếu box, point cloud/ground và ảnh trong CVAT.
 
-Chưa có lượt mở CVAT hoặc QC sau sửa. Chưa kiểm tra camera, yaw bằng ảnh, occlusion, lỗi class, box thiếu/ma hoặc phép sửa nào. CVAT tại `localhost:8080` hiện không kết nối được. Không ra Release/Hold/Rework cho đến khi hoàn tất các bước đó.
+## 5. So với Day 24 và phần chưa kiểm
+
+Thiếu CSV/frame Day 24 nên chưa so được điểm yếu gán nhãn người với model. QC sample 60 box đã được rút vào `ket-qua/qc.csv` nhưng chưa có reviewer/code/level. Không có dòng mở box trong `audit_log.csv`; số lượt thực tế nhóm đã mở chưa được ghi, nên chưa xác nhận ngân sách 40. Sáu CVAT job vẫn báo `in progress` khi snapshot được xuất.

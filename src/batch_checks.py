@@ -204,13 +204,18 @@ def batch_rule_box_warnings(lot, ctx):
 def batch_rule_metadata(lot, ctx):
     """Catch lot-wide loss of pp_id metadata needed to trace boxes through CVAT and QC."""
     ids = [str(b.get("pp_id") or "").strip() for b in lot]
-    present = [value for value in ids if value]
+    # quality_3d.fetch-job uses CVAT-<shape id> as a local fallback. It is
+    # useful for snapshots but is not a pp_id attribute that a reviewer can
+    # search for in the CVAT UI.
+    synthetic = [value for value in ids if value.startswith("CVAT-")]
+    present = [value for value in ids if value and not value.startswith("CVAT-")]
     missing = len(ids) - len(present)
     duplicate = len(present) - len(set(present))
     ratio = missing / len(ids) if ids else 0.0
     flag = bool(ids) and (ratio >= 0.8 or duplicate / len(ids) >= 0.2)
     evidence = {"boxes": len(ids), "missing_pp_id": missing,
-                "missing_pp_id_share": round(ratio, 3), "duplicate_pp_id": duplicate}
+                "synthetic_pp_id": len(synthetic), "missing_pp_id_share": round(ratio, 3),
+                "duplicate_pp_id": duplicate}
     return {"flag": flag, "type": "L-OTHER" if flag else "L-NONE", "evidence": evidence}
 
 

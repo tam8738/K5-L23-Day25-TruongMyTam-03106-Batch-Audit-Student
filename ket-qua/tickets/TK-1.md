@@ -1,13 +1,13 @@
-# TK-1 · Dấu hiệu lệch độ cao ở lo6
+# TK-1 · Lệch đáy Car còn ở lo6 sau CVAT
 
 - **Mã:** TK-1
 - **Batch:** lo6
-- **Mức:** chinh (sơ bộ; chờ xem CVAT)
-- **Trạng thái:** cần thêm bằng chứng
+- **Mức:** chinh (tín hiệu script; chờ QC)
+- **Trạng thái:** cần xác minh trong QC
 - **Kiểu:** L-Z / E2
-- **Hiện tượng:** Trung vị đáy Car là −1,230 m so với mốc −1,74 m (n=128); Cyclist −0,890 m so với −1,56 m (n=59). E2 xuất hiện ở 91/128 Car và 40/59 Cyclist.
-- **Bằng chứng:** `batch_report.json`, `flags.csv`; các lớp cùng có sai lệch đáy theo một hướng. Chưa xác định ground_z bằng camera/CVAT.
-- **Ví dụ:** frame `s01f43`, box `p3`, Car, E2 (theo `flags.csv`).
-- **Tác động:** Tối thiểu hai class có dấu hiệu lặp; chưa xác nhận số box thực sự sai.
-- **Đề nghị:** Kiểm tra đáy box so với mặt đường ở ít nhất 3 frame khác nhau; chỉ cân nhắc dịch z nếu xác nhận cùng độ lệch.
-- **Đã làm:** Chưa sửa. CVAT local chưa chạy; không đưa ra kết luận model/root cause.
+- **Hiện tượng:** Sau snapshot CVAT, median base Car −1,286 m so với mốc −1,74 m (n=41), lệch +0,454 m. E2 ở 35/41 Car.
+- **Bằng chứng:** `ket-qua/batch_report_sau_sua.json`, `local/flags_after.csv`.
+- **Ví dụ:** frame `s01f43`, box `p1`, Car E2 trong snapshot hiện tại.
+- **Tác động:** Chỉ 41 Car còn trong bán kính; không ngoại suy cho các box đã xóa nếu chưa rõ lý do.
+- **Đề nghị:** Đối chiếu đáy box với mặt đường ở nhiều frame; không dịch cả lô chỉ từ median.
+- **Đã làm:** Snapshot CVAT đã xuất; chưa có `fix_log` per-box rationale, QC còn trắng.

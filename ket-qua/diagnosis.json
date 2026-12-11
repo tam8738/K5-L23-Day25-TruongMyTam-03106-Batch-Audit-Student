@@ -1,0 +1,71 @@
+{
+  "group": "N03",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car",
+      "fix": {},
+      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/8); batch check sau snapshot còn centroid offset Car 0.607 m (n=61). Đây là tín hiệu, chưa xác nhận lỗi từng box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": null,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": true,
+      "type": "L-OTHER",
+      "scope": "pp_id metadata",
+      "fix": {},
+      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/8); 48/48 box trong snapshot dùng ID tổng hợp CVAT thay vì pp_id truy được trên giao diện.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": null,
+      "final_file": "lo2_fixed.json"
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car",
+      "fix": {},
+      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/9); batch check sau snapshot còn centroid offset Car 0.444 m (n=47). Đây là tín hiệu, chưa xác nhận lỗi từng box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": null,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {},
+      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/14); median Car 3.662 x 1.535 x 1.283 m (n=64), cả ba median ngoài Bảng 4.3.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": null,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/11). Không có cờ batch sau snapshot; điều này không xác nhận chất lượng box.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": null,
+      "final_file": "lo5_fixed.json"
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car; còn tín hiệu L-XY",
+      "fix": {},
+      "evidence": "Quyết định ban đầu Hold vì QC chưa có đánh giá hợp lệ (0/10); median base Car lệch 0.454 m (n=41), centroid offset Car 1.003 m (n=40). Các tín hiệu chưa được xác nhận bằng người xem.",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "opened": null,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
